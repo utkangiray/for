@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import { createChart, ColorType, CandlestickSeries, LineSeries, createSeriesMarkers } from "lightweight-charts";
 
+const TZ_OFFSET = 3 * 3600; // Istanbul UTC+3
+
 const CHART_COLORS = {
   background: "#131722",
   text: "#d1d4dc",
@@ -126,7 +128,7 @@ export default function CandlestickChart({ candles, signals }) {
     if (!seriesRef.current || candles.length === 0) return;
 
     const chartData = candles.map((c) => ({
-      time: Number(c.time),
+      time: Number(c.time) + TZ_OFFSET,
       open: parseFloat(c.open),
       high: parseFloat(c.high),
       low: parseFloat(c.low),
@@ -143,7 +145,7 @@ export default function CandlestickChart({ candles, signals }) {
     if (signals.length > 0) {
       const markers = signals
         .map((s) => ({
-          time: Number(s.time),
+          time: Number(s.time) + TZ_OFFSET,
           position: s.direction === "BUY" ? "belowBar" : "aboveBar",
           color: s.direction === "BUY" ? CHART_COLORS.buyMarker : CHART_COLORS.sellMarker,
           shape: s.direction === "BUY" ? "arrowUp" : "arrowDown",

@@ -49,7 +49,7 @@ export default function SignalPanel({ signals, loading, currentPrice }) {
                 </div>
               )}
               <div className="signal-time">
-                {new Date(s.time * 1000).toLocaleString()}
+                {new Date(s.time * 1000).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" })}
               </div>
             </div>
           );

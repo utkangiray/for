@@ -66,7 +66,7 @@ export default function OverviewDashboard({ onPairSelect }) {
                   <td className="ov-mono ov-sl">{s?.stop_loss ? Number(s.stop_loss).toFixed(5) : <span className="ov-muted">—</span>}</td>
                   <td className="ov-mono ov-tp">{s?.take_profit ? Number(s.take_profit).toFixed(5) : <span className="ov-muted">—</span>}</td>
                   <td className="ov-mono">{s ? Number(s.rsi).toFixed(1) : <span className="ov-muted">—</span>}</td>
-                  <td className="ov-time">{s ? new Date(s.time * 1000).toLocaleString() : <span className="ov-muted">—</span>}</td>
+                  <td className="ov-time">{s ? new Date(s.time * 1000).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" }) : <span className="ov-muted">—</span>}</td>
                 </tr>
               );
             })}

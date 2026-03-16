@@ -3,6 +3,25 @@ import { fetchLatestSignals, fetchCurrentPrices } from "../services/api";
 
 const POLL_MS = 60_000; // 1 minute
 
+function playSignalSound(direction) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const frequencies = direction === "BUY" ? [523, 659, 784] : [784, 659, 523];
+    frequencies.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.value = freq;
+      osc.type = "sine";
+      gain.gain.setValueAtTime(0.3, ctx.currentTime + i * 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.15 + 0.3);
+      osc.start(ctx.currentTime + i * 0.15);
+      osc.stop(ctx.currentTime + i * 0.15 + 0.3);
+    });
+  } catch (_) {}
+}
+
 export function useOverview() {
   const [signals, setSignals] = useState([]);
   const [prices, setPrices] = useState({});
@@ -24,6 +43,7 @@ export function useOverview() {
             new Notification(`Forex Signal: ${s.pair}`, {
               body: `${s.direction} @ ${Number(s.price).toFixed(5)} | Strength: ${"★".repeat(s.strength || 1)}`,
             });
+            playSignalSound(s.direction);
           }
           prevSignalIds.current[s.pair] = s.id;
         }
