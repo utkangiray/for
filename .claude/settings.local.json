@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node src/db/migrate.js)",
+      "Bash(node -e \":*)",
+      "Bash(code --version)",
+      "Bash(winget upgrade:*)",
+      "Bash(find /c/Users/hp/Desktop/repo/forex -type f -name *.ts -o -name *.tsx -o -name *.js -o -name *.jsx -o -name *.py -o -name *.java -o -name *.go)",
+      "Bash(npm install:*)",
+      "Bash(node -e \"console.log\\(Object.keys\\(require\\(''yahoo-finance2''\\)\\)\\)\")",
+      "Bash(node -e \"const yf = require\\(''yahoo-finance2''\\); console.log\\(typeof yf.default\\); console.log\\(typeof yf.default.chart\\)\")",
+      "Bash(node -e \"const yf = require\\(''yahoo-finance2''\\).default; yf.chart\\(''GC=F'', { period1: ''2025-01-01'', interval: ''1h'' }, { validateResult: false }\\).then\\(r => console.log\\(''OK, quotes:'', r.quotes.length\\)\\).catch\\(e => console.error\\(''ERR:'', e.message\\)\\)\")",
+      "Bash(node -e \"const pkg = require\\(''./node_modules/yahoo-finance2/package.json''\\); console.log\\(pkg.version\\)\")",
+      "Bash(node -e \"const src = require\\(''./node_modules/yahoo-finance2/script/src/createYahooFinance.js''\\); console.log\\(typeof src\\); console.log\\(Object.keys\\(src\\)\\)\")",
+      "Bash(node -e \"const { YahooFinance } = require\\(''./node_modules/yahoo-finance2/script/src/createYahooFinance.js''\\); const yf = new YahooFinance\\(\\); yf.chart\\(''GC=F'', { period1: ''2025-03-01'', interval: ''1h'' }, { validateResult: false }\\).then\\(r => console.log\\(''OK quotes:'', r.quotes.length\\)\\).catch\\(e => console.error\\(''ERR:'', e.message\\)\\)\")",
+      "Bash(node -e \"const d=require\\(''''/dev/stdin''''\\); console.log\\(d.main, d.exports\\)\")",
+      "Bash(node -e \"const p = require\\(''''./node_modules/yahoo-finance2/package.json''''\\); console.log\\(JSON.stringify\\({main: p.main, exports: p.exports}, null, 2\\)\\)\")",
+      "Bash(node -e \"const idx = require\\(''./node_modules/yahoo-finance2/script/src/index.js''\\); console.log\\(Object.keys\\(idx\\)\\)\")",
+      "Bash(node -e \"const idx = require\\(''./node_modules/yahoo-finance2/script/src/index.js''\\); const d = idx.default; console.log\\(typeof d\\); console.log\\(d.constructor.name\\); console.log\\(Object.getOwnPropertyNames\\(Object.getPrototypeOf\\(d\\)\\).slice\\(0,15\\)\\)\")",
+      "Bash(node -e \"const idx = require\\(''./node_modules/yahoo-finance2/script/src/index.js''\\); const fn = idx.default; const inst = fn\\(\\); console.log\\(typeof inst\\); console.log\\(Object.getOwnPropertyNames\\(Object.getPrototypeOf\\(inst\\)\\).slice\\(0,20\\)\\)\")",
+      "Bash(node -e \"const YahooFinance = require\\(''./node_modules/yahoo-finance2/script/src/index.js''\\).default; const yf = new YahooFinance\\(\\); console.log\\(Object.getOwnPropertyNames\\(Object.getPrototypeOf\\(yf\\)\\).slice\\(0,20\\)\\)\")",
+      "Bash(node -e \"const YahooFinance = require\\(''./node_modules/yahoo-finance2/script/src/index.js''\\).default; const yf = new YahooFinance\\(\\); yf.chart\\(''GC=F'', { period1: ''2025-03-01'', interval: ''1h'' }, { validateResult: false }\\).then\\(r => console.log\\(''OK quotes:'', r.quotes.length\\)\\).catch\\(e => console.error\\(''ERR:'', e.message\\)\\)\")"
+    ]
+  }
+}
