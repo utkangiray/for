@@ -6,7 +6,7 @@ import OverviewDashboard from "./components/OverviewDashboard";
 import { useMarketData } from "./hooks/useMarketData";
 import "./App.css";
 
-const PAIRS = ["XAG/USD","XAU/USD","NDX","DJI"];
+const PAIRS = ["XAG/USD","XAU/USD","NDX","DJI","DAX30","EUR/USD","GBP/USD","USD/JPY"];
 
 function App() {
   const [pair, setPair] = useState(PAIRS[0]);

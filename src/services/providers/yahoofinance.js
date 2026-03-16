@@ -12,6 +12,7 @@ const SYMBOL_MAP = {
   "XAG/USD": "SI=F",
   "NDX":     "^NDX",
   "DJI":     "^DJI",
+  "DAX30":   "^GDAXI",
 };
 
 async function fetchCandles(pair, count = 1) {

@@ -1,7 +1,7 @@
 import { useOverview } from "../hooks/useOverview";
 
 const ALL_PAIRS = [
-  "XAG/USD","XAU/USD","NDX","DJI",
+  "XAG/USD","XAU/USD","NDX","DJI","DAX30","EUR/USD","GBP/USD","USD/JPY",
 ];
 
 function PnlCell({ signal, currentPrice }) {
